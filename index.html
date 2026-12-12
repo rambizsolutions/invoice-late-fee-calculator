@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Late-Fee Calculator &amp; Demand Letter</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Invoice Late-Fee Calculator</h1>
+  <p class="sub">Days overdue, accrued interest (simple or compound), grace period, total owed — with every step shown, a printable demand letter, and CSV logging.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="h-input">
+    <h2 id="h-input">Invoice details</h2>
+    <div class="grid">
+      <label>Invoice number
+        <input id="invNumber" type="text" value="INV-001" autocomplete="off">
+      </label>
+      <label>Client name
+        <input id="clientName" type="text" value="Acme Ltd" autocomplete="off">
+      </label>
+      <label>Invoice amount
+        <input id="amount" type="number" min="0" step="0.01" value="1000.00">
+      </label>
+      <label>Due date
+        <input id="dueDate" type="date" value="2024-01-01">
+      </label>
+      <label>Payment terms (days)
+        <input id="terms" type="number" min="0" step="1" value="0">
+      </label>
+      <label>Grace period (days)
+        <input id="grace" type="number" min="0" step="1" value="0">
+      </label>
+      <label>As-of date (today)
+        <input id="asOf" type="date">
+      </label>
+      <label>Charge type
+        <select id="chargeType">
+          <option value="monthly">Monthly interest rate (% per month)</option>
+          <option value="flat">Flat late-fee (% of invoice, one-off)</option>
+        </select>
+      </label>
+      <label>Rate (%)
+        <input id="rate" type="number" min="0" step="0.0001" value="1.5">
+      </label>
+      <label>Interest method
+        <select id="method">
+          <option value="simple">Simple</option>
+          <option value="compound">Compound (monthly)</option>
+        </select>
+      </label>
+      <label>Day-count basis
+        <select id="basis">
+          <option value="30">30-day month / 360-day year</option>
+          <option value="actual">Actual days / 365-day year</option>
+        </select>
+      </label>
+      <label>Currency symbol
+        <input id="currency" type="text" value="$" maxlength="4" autocomplete="off">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="calcBtn" type="button">Calculate</button>
+      <button id="addBtn" type="button" class="secondary">Add to log</button>
+      <button id="csvBtn" type="button" class="secondary">Export log CSV</button>
+      <button id="printBtn" type="button" class="secondary">Print letter</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-steps">
+    <h2 id="h-steps">Step-by-step math</h2>
+    <ol id="steps" class="steps"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-letter">
+    <h2 id="h-letter">Demand letter</h2>
+    <textarea id="letter" rows="18" spellcheck="false"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="h-log">
+    <h2 id="h-log">Invoice log</h2>
+    <p class="hint">Rows are kept in this browser session only. Export to CSV to keep them.</p>
+    <div class="table-wrap">
+      <table id="logTable">
+        <thead>
+          <tr>
+            <th>Invoice</th><th>Client</th><th>Amount</th><th>Due</th>
+            <th>Days overdue</th><th>Charge</th><th>Total owed</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Offline tool. All arithmetic runs locally in your browser. Not legal advice.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
